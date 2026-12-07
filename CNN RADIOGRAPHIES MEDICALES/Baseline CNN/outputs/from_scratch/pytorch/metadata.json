@@ -1,0 +1,206 @@
+{
+  "framework": "PyTorch",
+  "modele": "RadioCNN",
+  "origine": "from scratch",
+  "tache": "classification radiographies thoraciques COVID19 vs NORMAL vs PNEUMONIA",
+  "avertissement": "outil d'aide a la recherche, pas un dispositif de diagnostic medical",
+  "classes": [
+    "COVID19",
+    "NORMAL",
+    "PNEUMONIA"
+  ],
+  "input_shape": [
+    3,
+    128,
+    128
+  ],
+  "ordre_tenseur": "NCHW",
+  "ordre_canaux": "RGB",
+  "input_range": [
+    0,
+    255
+  ],
+  "preprocessing": {
+    "letterbox": true,
+    "bordure": "noir",
+    "taille": 128,
+    "echelle": 0.00392156862745098,
+    "moyenne": [
+      0.36172565817832947,
+      0.36182457208633423,
+      0.36191055178642273
+    ],
+    "ecart": [
+      0.29502296447753906,
+      0.2950604259967804,
+      0.29511427879333496
+    ]
+  },
+  "augmentation_entrainement": [
+    "flip horizontal",
+    "petite rotation",
+    "petite translation",
+    "petit zoom"
+  ],
+  "strategie_desequilibre": "poids de classe inverse frequence",
+  "poids_classe": {
+    "COVID19": 4.2682926829268295,
+    "NORMAL": 1.45681581685744,
+    "PNEUMONIA": 0.4809343868086568
+  },
+  "sortie": "logits a trois classes, softmax pour les probabilites, argmax pour la prediction",
+  "epochs_max": 12,
+  "epochs_reelles": 11,
+  "batch_size": 32,
+  "graine": 42,
+  "metriques_validation": {
+    "accuracy": 0.9057142857142857,
+    "balanced_accuracy": 0.8894633058984911,
+    "f1_macro": 0.8910464618140749,
+    "f1_weighted": 0.9054583145561065,
+    "matthews": 0.7940745890298777,
+    "confusion_matrix": [
+      [
+        50,
+        0,
+        4
+      ],
+      [
+        1,
+        129,
+        30
+      ],
+      [
+        3,
+        28,
+        455
+      ]
+    ],
+    "par_classe": {
+      "COVID19": {
+        "precision": 0.9259259259259259,
+        "rappel": 0.9259259259259259,
+        "f1": 0.9259259259259259
+      },
+      "NORMAL": {
+        "precision": 0.821656050955414,
+        "rappel": 0.80625,
+        "f1": 0.8138801261829653
+      },
+      "PNEUMONIA": {
+        "precision": 0.9304703476482618,
+        "rappel": 0.9362139917695473,
+        "f1": 0.9333333333333333
+      }
+    },
+    "auc_ovr_macro": 0.9636744915473004,
+    "average_precision_par_classe": {
+      "COVID19": 0.9554852370473058,
+      "NORMAL": 0.8597552438239787,
+      "PNEUMONIA": 0.9712917920307234
+    }
+  },
+  "metriques_test": {
+    "accuracy": 0.8993453355155483,
+    "balanced_accuracy": 0.8911050878177073,
+    "f1_macro": 0.8833479962589262,
+    "f1_weighted": 0.8998629457979286,
+    "matthews": 0.7816129012664547,
+    "confusion_matrix": [
+      [
+        78,
+        0,
+        6
+      ],
+      [
+        4,
+        236,
+        47
+      ],
+      [
+        5,
+        61,
+        785
+      ]
+    ],
+    "par_classe": {
+      "COVID19": {
+        "precision": 0.896551724137931,
+        "rappel": 0.9285714285714286,
+        "f1": 0.9122807017543859
+      },
+      "NORMAL": {
+        "precision": 0.7946127946127947,
+        "rappel": 0.8222996515679443,
+        "f1": 0.8082191780821918
+      },
+      "PNEUMONIA": {
+        "precision": 0.9367541766109785,
+        "rappel": 0.9224441833137486,
+        "f1": 0.9295441089402013
+      }
+    },
+    "auc_ovr_macro": 0.9657878794049487,
+    "average_precision_par_classe": {
+      "COVID19": 0.9772145883930529,
+      "NORMAL": 0.8466915837441924,
+      "PNEUMONIA": 0.9774644724017164
+    }
+  },
+  "metriques_externes": {
+    "accuracy": 0.6666666666666666,
+    "balanced_accuracy": 0.48148148148148145,
+    "f1_macro": 0.2708333333333333,
+    "f1_weighted": 0.5625,
+    "matthews": 0.04843651614325803,
+    "confusion_matrix": [
+      [
+        26,
+        0,
+        1
+      ],
+      [
+        11,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "par_classe": {
+      "COVID19": {
+        "precision": 0.7027027027027027,
+        "rappel": 0.9629629629629629,
+        "f1": 0.8125
+      },
+      "NORMAL": {
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0
+      },
+      "PNEUMONIA": {
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0
+      }
+    },
+    "auc_ovr_macro": null,
+    "average_precision_par_classe": {
+      "COVID19": 0.693193980674121,
+      "NORMAL": 0.35139100887981967
+    }
+  },
+  "torchscript": true,
+  "safetensors": true,
+  "onnx": true,
+  "versions": {
+    "python": "3.11.9",
+    "torch": "2.15.0+cpu",
+    "cuda": null,
+    "cuda_disponible": false
+  },
+  "model_sha256": "8a88d93dff39ca7b5b7d4f19e59c8c2824389de94b5b8b52f37a5c863dcc9091"
+}

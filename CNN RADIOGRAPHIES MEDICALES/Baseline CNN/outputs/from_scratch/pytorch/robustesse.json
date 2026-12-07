@@ -1,0 +1,46 @@
+{
+  "modele": "Baseline CNN PyTorch",
+  "temperature": 0.8938651879497393,
+  "ece_validation_avant": 0.025756322402428606,
+  "ece_validation_apres": 0.008448062024805927,
+  "seuil_mahalanobis": 7.177817696388185,
+  "seuil_confiance": 0.5936465516658971,
+  "robustesse_corruptions_validation": {
+    "bruit": {
+      "accuracy": 0.07714285714285714,
+      "f1_macro": 0.04774535809018568
+    },
+    "flou": {
+      "accuracy": 0.7542857142857143,
+      "f1_macro": 0.5760215977420543
+    },
+    "plus sombre": {
+      "accuracy": 0.7971428571428572,
+      "f1_macro": 0.6837971076686302
+    },
+    "plus lumineux": {
+      "accuracy": 0.8742857142857143,
+      "f1_macro": 0.8471942959001783
+    },
+    "rotation 10 degres": {
+      "accuracy": 0.8814285714285715,
+      "f1_macro": 0.8578339742997826
+    }
+  },
+  "ood_auroc": {
+    "mahalanobis": 1.0,
+    "confiance": 0.0
+  },
+  "acceptation": {
+    "validation": {
+      "mahalanobis": 0.95,
+      "confiance": 0.95,
+      "combine": 0.9014285714285715
+    },
+    "test_fourni": {
+      "mahalanobis": 0.9623567921440261,
+      "confiance": 0.9590834697217676,
+      "combine": 0.925531914893617
+    }
+  }
+}

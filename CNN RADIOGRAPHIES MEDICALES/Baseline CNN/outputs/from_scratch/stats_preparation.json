@@ -1,0 +1,49 @@
+{
+  "classes": [
+    "COVID19",
+    "NORMAL",
+    "PNEUMONIA"
+  ],
+  "taille": 128,
+  "graine": 42,
+  "canaux": 3,
+  "ordre_canaux": "RGB",
+  "ordre_tenseur": "NHWC",
+  "letterbox": true,
+  "moyenne": [
+    0.36172565817832947,
+    0.36182457208633423,
+    0.36191055178642273
+  ],
+  "ecart": [
+    0.29502296447753906,
+    0.2950604259967804,
+    0.29511427879333496
+  ],
+  "n_train": 4200,
+  "n_val": 700,
+  "n_test": 1222,
+  "n_external": 39,
+  "effectifs_train": {
+    "COVID19": 328,
+    "NORMAL": 961,
+    "PNEUMONIA": 2911
+  },
+  "poids_recommandes": {
+    "COVID19": 4.2682926829268295,
+    "NORMAL": 1.45681581685744,
+    "PNEUMONIA": 0.4809343868086568
+  },
+  "poids_effectifs_cui2019": {
+    "COVID19": 0.25714754646275767,
+    "NORMAL": 0.7301859497745893,
+    "PNEUMONIA": 2.012666503762653
+  },
+  "strategie_desequilibre": "poids inverse frequence, augmentation minoritaire, metriques macro",
+  "statistiques_sur_train_uniquement": true,
+  "source_externe": "ieee8023/covid-chestxray-dataset",
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.3.5"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "modele": "Transfert RadImageNet PyTorch",
+  "temperature": 0.6690162110972558,
+  "ece_validation_avant": 0.0951774309897986,
+  "ece_validation_apres": 0.019216911998627614,
+  "seuil_mahalanobis": 15.827687191651977,
+  "seuil_confiance": 0.5229829609379386,
+  "robustesse_corruptions_validation": {
+    "bruit": {
+      "accuracy": 0.8271428571428572,
+      "f1_macro": 0.7548466889175852
+    },
+    "flou": {
+      "accuracy": 0.8628571428571429,
+      "f1_macro": 0.8216783301304132
+    },
+    "plus sombre": {
+      "accuracy": 0.7414285714285714,
+      "f1_macro": 0.5852185158439748
+    },
+    "plus lumineux": {
+      "accuracy": 0.69,
+      "f1_macro": 0.5388849214560669
+    },
+    "rotation 10 degres": {
+      "accuracy": 0.7671428571428571,
+      "f1_macro": 0.7323674410053148
+    }
+  },
+  "ood_auroc": {
+    "mahalanobis": 0.9915642857142857,
+    "confiance": 0.6216285714285715
+  },
+  "acceptation": {
+    "validation": {
+      "mahalanobis": 0.95,
+      "confiance": 0.95,
+      "combine": 0.9042857142857142
+    },
+    "test_fourni": {
+      "mahalanobis": 0.9525368248772504,
+      "confiance": 0.9656301145662848,
+      "combine": 0.9214402618657938
+    }
+  }
+}

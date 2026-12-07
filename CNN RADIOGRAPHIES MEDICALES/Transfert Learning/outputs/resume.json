@@ -1,0 +1,429 @@
+{
+  "comparaison": [
+    {
+      "modele": "CNN PyTorch",
+      "origine": "Baseline from scratch",
+      "accuracy_test": 0.8993453355155483,
+      "f1_macro_test": 0.8833479962589262,
+      "balanced_accuracy_test": 0.8911050878177073,
+      "matthews_test": 0.7816129012664547,
+      "auc_test": 0.9657878794049487,
+      "accuracy_validation": 0.9057142857142857,
+      "f1_macro_validation": 0.8910464618140749,
+      "accuracy_externe": 0.6666666666666666
+    },
+    {
+      "modele": "CNN Keras",
+      "origine": "Baseline from scratch",
+      "accuracy_test": 0.8461538461538461,
+      "f1_macro_test": 0.7610198018849768,
+      "balanced_accuracy_test": 0.7296421554109784,
+      "matthews_test": 0.6503321951078536,
+      "auc_test": 0.9500348312284429,
+      "accuracy_validation": 0.8285714285714286,
+      "f1_macro_validation": 0.7348484848484849,
+      "accuracy_externe": 0.46153846153846156
+    },
+    {
+      "modele": "RadImageNet PyTorch",
+      "origine": "Transfert learning",
+      "accuracy_test": 0.8707037643207856,
+      "f1_macro_test": 0.830687313828809,
+      "balanced_accuracy_test": 0.894330097405389,
+      "matthews_test": 0.7488539713800632,
+      "auc_test": 0.9718480435919811,
+      "accuracy_validation": 0.8628571428571429,
+      "f1_macro_validation": 0.8293707686834688,
+      "accuracy_externe": 0.717948717948718
+    },
+    {
+      "modele": "RadImageNet Keras",
+      "origine": "Transfert learning",
+      "accuracy_test": 0.8805237315875614,
+      "f1_macro_test": 0.8424267648740457,
+      "balanced_accuracy_test": 0.8719574748206774,
+      "matthews_test": 0.758089034265099,
+      "auc_test": 0.9673340273891444,
+      "accuracy_validation": 0.8942857142857142,
+      "f1_macro_validation": 0.8726066121688515,
+      "accuracy_externe": 0.6923076923076923
+    }
+  ],
+  "meilleur_f1_macro_validation": "CNN PyTorch",
+  "fichiers": {
+    "pytorch": {
+      "poids": "D:\\SN DEEP LEARNING\\CNN RADIOGRAPHIES MEDICALES\\Transfert Learning\\outputs\\pytorch\\poids.pt",
+      "safetensors": "D:\\SN DEEP LEARNING\\CNN RADIOGRAPHIES MEDICALES\\Transfert Learning\\outputs\\pytorch\\poids.safetensors",
+      "torchscript": "D:\\SN DEEP LEARNING\\CNN RADIOGRAPHIES MEDICALES\\Transfert Learning\\outputs\\pytorch\\modele_torchscript.pt",
+      "onnx": "D:\\SN DEEP LEARNING\\CNN RADIOGRAPHIES MEDICALES\\Transfert Learning\\outputs\\pytorch\\modele.onnx",
+      "metadata": "D:\\SN DEEP LEARNING\\CNN RADIOGRAPHIES MEDICALES\\Transfert Learning\\outputs\\pytorch\\metadata.json",
+      "metadata_dict": {
+        "framework": "PyTorch",
+        "modele": "RadImageNet ResNet50 gele + tete apprise",
+        "origine_poids_tronc": "RadImageNet officiel BMEII-AI (RadImageNet-ResNet50_notop.pth)",
+        "sha256_poids_officiel": "2457479b254569e5a81ba48fee6c5b2b84b7a729e507aaa2466101aedb8e5c37",
+        "tache": "classification radiographies thoraciques COVID19 vs NORMAL vs PNEUMONIA",
+        "avertissement": "outil d'aide a la recherche, pas un dispositif de diagnostic medical",
+        "classes": [
+          "COVID19",
+          "NORMAL",
+          "PNEUMONIA"
+        ],
+        "input_shape": [
+          3,
+          128,
+          128
+        ],
+        "ordre_tenseur": "NCHW",
+        "ordre_canaux": "RGB",
+        "input_range": [
+          0,
+          255
+        ],
+        "preprocessing_dans_le_modele": "image/255 puis (x-moyenne)/ecart, moyenne=[0.36172565817832947, 0.36182457208633423, 0.36191055178642273], ecart=[0.29502296447753906, 0.2950604259967804, 0.29511427879333496] (train)",
+        "tronc": "ResNet50 RadImageNet, tous parametres figes, BatchNorm en evaluation",
+        "tete": "standardisation des caracteristiques (train), Linear 2048->128, ReLU, Dropout 0.5, Linear 128->3",
+        "strategie_desequilibre": "poids de classe inverse frequence, augmentation du train, lissage d'etiquettes 0.05",
+        "sortie": "logits ; softmax pour les probabilites, argmax pour la prediction",
+        "metriques_validation": {
+          "accuracy": 0.8628571428571429,
+          "balanced_accuracy": 0.8757716049382717,
+          "f1_macro": 0.8293707686834688,
+          "matthews": 0.7219843747621935,
+          "ece": 0.0951774562256677,
+          "confusion_matrix": [
+            [
+              51,
+              1,
+              2
+            ],
+            [
+              4,
+              130,
+              26
+            ],
+            [
+              16,
+              47,
+              423
+            ]
+          ],
+          "par_classe": {
+            "COVID19": {
+              "precision": 0.7183098591549296,
+              "rappel": 0.9444444444444444,
+              "f1": 0.816
+            },
+            "NORMAL": {
+              "precision": 0.7303370786516854,
+              "rappel": 0.8125,
+              "f1": 0.7692307692307693
+            },
+            "PNEUMONIA": {
+              "precision": 0.9379157427937915,
+              "rappel": 0.8703703703703703,
+              "f1": 0.9028815368196371
+            }
+          },
+          "auc_ovr_macro": 0.9536292230727691,
+          "average_precision_par_classe": {
+            "COVID19": 0.9178891445288503,
+            "NORMAL": 0.8528243845108615,
+            "PNEUMONIA": 0.9692126812645345
+          }
+        },
+        "metriques_test": {
+          "accuracy": 0.8707037643207856,
+          "balanced_accuracy": 0.894330097405389,
+          "f1_macro": 0.830687313828809,
+          "matthews": 0.7488539713800632,
+          "ece": 0.11381225763483248,
+          "confusion_matrix": [
+            [
+              78,
+              2,
+              4
+            ],
+            [
+              7,
+              258,
+              22
+            ],
+            [
+              32,
+              91,
+              728
+            ]
+          ],
+          "par_classe": {
+            "COVID19": {
+              "precision": 0.6666666666666666,
+              "rappel": 0.9285714285714286,
+              "f1": 0.7761194029850746
+            },
+            "NORMAL": {
+              "precision": 0.7350427350427351,
+              "rappel": 0.8989547038327527,
+              "f1": 0.8087774294670846
+            },
+            "PNEUMONIA": {
+              "precision": 0.9655172413793104,
+              "rappel": 0.8554641598119859,
+              "f1": 0.907165109034268
+            }
+          },
+          "auc_ovr_macro": 0.9718480435919811,
+          "average_precision_par_classe": {
+            "COVID19": 0.872040708513721,
+            "NORMAL": 0.9174909963226866,
+            "PNEUMONIA": 0.9839967399180956
+          }
+        },
+        "metriques_externes": {
+          "accuracy": 0.717948717948718,
+          "balanced_accuracy": 0.5416666666666666,
+          "f1_macro": 0.33253205128205127,
+          "matthews": 0.25980762113533157,
+          "ece": 0.27536842150565904,
+          "confusion_matrix": [
+            [
+              27,
+              0,
+              0
+            ],
+            [
+              10,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "par_classe": {
+            "COVID19": {
+              "precision": 0.7297297297297297,
+              "rappel": 1.0,
+              "f1": 0.84375
+            },
+            "NORMAL": {
+              "precision": 1.0,
+              "rappel": 0.08333333333333333,
+              "f1": 0.15384615384615385
+            },
+            "PNEUMONIA": {
+              "precision": 0.0,
+              "rappel": 0.0,
+              "f1": 0.0
+            }
+          },
+          "auc_ovr_macro": null,
+          "average_precision_par_classe": {
+            "COVID19": 0.6400453665866417,
+            "NORMAL": 0.4564143470004392
+          }
+        },
+        "torchscript": true,
+        "onnx": true,
+        "versions": {
+          "python": "3.11.9",
+          "torch": "2.15.0+cpu"
+        },
+        "model_sha256": "3f29f9081a90d061afc772b814633f749e72acf5780edb144b89fa2441085f5b"
+      }
+    },
+    "tensorflow": {
+      "modele_keras": "D:\\SN DEEP LEARNING\\CNN RADIOGRAPHIES MEDICALES\\Transfert Learning\\outputs\\tensorflow\\modele.keras",
+      "poids": "D:\\SN DEEP LEARNING\\CNN RADIOGRAPHIES MEDICALES\\Transfert Learning\\outputs\\tensorflow\\poids.weights.h5",
+      "saved_model": "D:\\SN DEEP LEARNING\\CNN RADIOGRAPHIES MEDICALES\\Transfert Learning\\outputs\\tensorflow\\saved_model",
+      "onnx": "D:\\SN DEEP LEARNING\\CNN RADIOGRAPHIES MEDICALES\\Transfert Learning\\outputs\\tensorflow\\modele.onnx",
+      "metadata": "D:\\SN DEEP LEARNING\\CNN RADIOGRAPHIES MEDICALES\\Transfert Learning\\outputs\\tensorflow\\metadata.json",
+      "metadata_dict": {
+        "framework": "TensorFlow Keras",
+        "modele": "RadImageNet ResNet50 gele + tete apprise",
+        "origine_poids_tronc": "RadImageNet officiel BMEII-AI, converti depuis RadImageNet-ResNet50_notop.pth",
+        "sha256_poids_officiel": "2457479b254569e5a81ba48fee6c5b2b84b7a729e507aaa2466101aedb8e5c37",
+        "tache": "classification radiographies thoraciques COVID19 vs NORMAL vs PNEUMONIA",
+        "avertissement": "outil d'aide a la recherche, pas un dispositif de diagnostic medical",
+        "classes": [
+          "COVID19",
+          "NORMAL",
+          "PNEUMONIA"
+        ],
+        "input_shape": [
+          128,
+          128,
+          3
+        ],
+        "ordre_canaux": "RGB",
+        "input_range": [
+          0,
+          255
+        ],
+        "preprocessing_dans_le_modele": "Rescaling 1/255 puis Normalization, moyenne=[0.36172565817832947, 0.36182457208633423, 0.36191055178642273], ecart=[0.29502296447753906, 0.2950604259967804, 0.29511427879333496] (train)",
+        "tronc": "ResNet50 RadImageNet, trainable=False, appelle en inference",
+        "tete": "Normalization des caracteristiques (train), Dense 128 ReLU, Dropout 0.5, Dense 3 softmax",
+        "strategie_desequilibre": "poids de classe inverse frequence, augmentation du train, lissage d'etiquettes 0.05",
+        "sortie": "probabilites softmax ; argmax pour la prediction",
+        "metriques_validation": {
+          "accuracy": 0.8942857142857142,
+          "balanced_accuracy": 0.8978480795610425,
+          "f1_macro": 0.8726066121688515,
+          "matthews": 0.7800164680100119,
+          "ece": 0.041411431176321845,
+          "confusion_matrix": [
+            [
+              51,
+              1,
+              2
+            ],
+            [
+              4,
+              135,
+              21
+            ],
+            [
+              6,
+              40,
+              440
+            ]
+          ],
+          "par_classe": {
+            "COVID19": {
+              "precision": 0.8360655737704918,
+              "rappel": 0.9444444444444444,
+              "f1": 0.8869565217391304
+            },
+            "NORMAL": {
+              "precision": 0.7670454545454546,
+              "rappel": 0.84375,
+              "f1": 0.8035714285714286
+            },
+            "PNEUMONIA": {
+              "precision": 0.9503239740820735,
+              "rappel": 0.9053497942386831,
+              "f1": 0.9272918861959958
+            }
+          },
+          "auc_ovr_macro": 0.966306443919915,
+          "average_precision_par_classe": {
+            "COVID19": 0.94932945944531,
+            "NORMAL": 0.898966554594497,
+            "PNEUMONIA": 0.9794530581599761
+          }
+        },
+        "metriques_test": {
+          "accuracy": 0.8805237315875614,
+          "balanced_accuracy": 0.8719574748206774,
+          "f1_macro": 0.8424267648740457,
+          "matthews": 0.758089034265099,
+          "ece": 0.02438765554498341,
+          "confusion_matrix": [
+            [
+              70,
+              6,
+              8
+            ],
+            [
+              0,
+              260,
+              27
+            ],
+            [
+              22,
+              83,
+              746
+            ]
+          ],
+          "par_classe": {
+            "COVID19": {
+              "precision": 0.7608695652173914,
+              "rappel": 0.8333333333333334,
+              "f1": 0.7954545454545454
+            },
+            "NORMAL": {
+              "precision": 0.7449856733524355,
+              "rappel": 0.9059233449477352,
+              "f1": 0.8176100628930818
+            },
+            "PNEUMONIA": {
+              "precision": 0.9551856594110115,
+              "rappel": 0.8766157461809636,
+              "f1": 0.9142156862745098
+            }
+          },
+          "auc_ovr_macro": 0.9673340273891444,
+          "average_precision_par_classe": {
+            "COVID19": 0.8722466023159029,
+            "NORMAL": 0.88970614314431,
+            "PNEUMONIA": 0.980484142682579
+          }
+        },
+        "metriques_externes": {
+          "accuracy": 0.6923076923076923,
+          "balanced_accuracy": 0.5231481481481481,
+          "f1_macro": 0.32275132275132273,
+          "matthews": 0.15096490996388545,
+          "ece": 0.21825018143042535,
+          "confusion_matrix": [
+            [
+              26,
+              1,
+              0
+            ],
+            [
+              10,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "par_classe": {
+            "COVID19": {
+              "precision": 0.7222222222222222,
+              "rappel": 0.9629629629629629,
+              "f1": 0.8253968253968254
+            },
+            "NORMAL": {
+              "precision": 0.5,
+              "rappel": 0.08333333333333333,
+              "f1": 0.14285714285714285
+            },
+            "PNEUMONIA": {
+              "precision": 0.0,
+              "rappel": 0.0,
+              "f1": 0.0
+            }
+          },
+          "auc_ovr_macro": null,
+          "average_precision_par_classe": {
+            "COVID19": 0.7457260826090376,
+            "NORMAL": 0.5056523497256257
+          }
+        },
+        "onnx": true,
+        "versions": {
+          "python": "3.11.9",
+          "tensorflow": "2.21.0",
+          "keras": "3.15.1"
+        },
+        "model_sha256": "95bd6419f912acd4a5d82f6eda29a6df3db744a4516bea3554ea7ceb9344064d"
+      }
+    }
+  },
+  "verification_onnx_ecart_max": {
+    "pytorch": 1.1393236164225495e-06
+  },
+  "preprocessing_application": "image RGB -> letterbox carre noir -> 128x128 -> valeurs 0-255 (la normalisation est dans le modele)",
+  "classes": [
+    "COVID19",
+    "NORMAL",
+    "PNEUMONIA"
+  ]
+}

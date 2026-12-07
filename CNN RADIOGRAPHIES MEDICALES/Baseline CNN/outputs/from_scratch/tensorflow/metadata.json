@@ -1,0 +1,201 @@
+{
+  "framework": "TensorFlow Keras 3",
+  "modele": "cnn_radiologie_covid19",
+  "origine": "from scratch",
+  "tache": "classification radiographies thoraciques COVID19 vs NORMAL vs PNEUMONIA",
+  "avertissement": "outil d'aide a la recherche, pas un dispositif de diagnostic medical",
+  "classes": [
+    "COVID19",
+    "NORMAL",
+    "PNEUMONIA"
+  ],
+  "input_shape": [
+    128,
+    128,
+    3
+  ],
+  "ordre_canaux": "RGB",
+  "input_range": [
+    0,
+    255
+  ],
+  "preprocessing": {
+    "letterbox": true,
+    "bordure": "noir",
+    "taille": 128,
+    "echelle": 0.00392156862745098,
+    "moyenne": [
+      0.36172565817832947,
+      0.36182457208633423,
+      0.36191055178642273
+    ],
+    "ecart": [
+      0.29502296447753906,
+      0.2950604259967804,
+      0.29511427879333496
+    ]
+  },
+  "augmentation_entrainement": [
+    "flip horizontal",
+    "petite rotation",
+    "petite translation",
+    "petit zoom"
+  ],
+  "strategie_desequilibre": "poids de classe inverse frequence",
+  "poids_classe": {
+    "COVID19": 4.2682926829268295,
+    "NORMAL": 1.45681581685744,
+    "PNEUMONIA": 0.4809343868086568
+  },
+  "epochs_max": 12,
+  "epochs_reelles": 5,
+  "batch_size": 32,
+  "graine": 42,
+  "metriques_validation": {
+    "accuracy": 0.8285714285714286,
+    "balanced_accuracy": 0.689891975308642,
+    "f1_macro": 0.7348484848484849,
+    "f1_weighted": 0.822365491651206,
+    "matthews": 0.6064090703096562,
+    "confusion_matrix": [
+      [
+        27,
+        11,
+        16
+      ],
+      [
+        1,
+        103,
+        56
+      ],
+      [
+        2,
+        34,
+        450
+      ]
+    ],
+    "par_classe": {
+      "COVID19": {
+        "precision": 0.9,
+        "rappel": 0.5,
+        "f1": 0.6428571428571429
+      },
+      "NORMAL": {
+        "precision": 0.6959459459459459,
+        "rappel": 0.64375,
+        "f1": 0.6688311688311688
+      },
+      "PNEUMONIA": {
+        "precision": 0.8620689655172413,
+        "rappel": 0.9259259259259259,
+        "f1": 0.8928571428571429
+      }
+    },
+    "auc_ovr_macro": 0.9382550426287485,
+    "average_precision_par_classe": {
+      "COVID19": 0.8080956689242672,
+      "NORMAL": 0.7678839802623009,
+      "PNEUMONIA": 0.9623281818776093
+    }
+  },
+  "metriques_test": {
+    "accuracy": 0.8461538461538461,
+    "balanced_accuracy": 0.7296421554109784,
+    "f1_macro": 0.7610198018849768,
+    "f1_weighted": 0.8428428614955458,
+    "matthews": 0.6503321951078536,
+    "confusion_matrix": [
+      [
+        46,
+        6,
+        32
+      ],
+      [
+        4,
+        208,
+        75
+      ],
+      [
+        8,
+        63,
+        780
+      ]
+    ],
+    "par_classe": {
+      "COVID19": {
+        "precision": 0.7931034482758621,
+        "rappel": 0.5476190476190477,
+        "f1": 0.647887323943662
+      },
+      "NORMAL": {
+        "precision": 0.7509025270758123,
+        "rappel": 0.7247386759581882,
+        "f1": 0.7375886524822695
+      },
+      "PNEUMONIA": {
+        "precision": 0.8793686583990981,
+        "rappel": 0.9165687426556992,
+        "f1": 0.8975834292289988
+      }
+    },
+    "auc_ovr_macro": 0.9500348312284429,
+    "average_precision_par_classe": {
+      "COVID19": 0.77892900981123,
+      "NORMAL": 0.8431727248060984,
+      "PNEUMONIA": 0.9713876945340956
+    }
+  },
+  "metriques_externes": {
+    "accuracy": 0.46153846153846156,
+    "balanced_accuracy": 0.3564814814814815,
+    "f1_macro": 0.2735042735042735,
+    "f1_weighted": 0.5088757396449705,
+    "matthews": 0.06032689716608557,
+    "confusion_matrix": [
+      [
+        17,
+        0,
+        10
+      ],
+      [
+        7,
+        1,
+        4
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "par_classe": {
+      "COVID19": {
+        "precision": 0.7083333333333334,
+        "rappel": 0.6296296296296297,
+        "f1": 0.6666666666666666
+      },
+      "NORMAL": {
+        "precision": 1.0,
+        "rappel": 0.08333333333333333,
+        "f1": 0.15384615384615385
+      },
+      "PNEUMONIA": {
+        "precision": 0.0,
+        "rappel": 0.0,
+        "f1": 0.0
+      }
+    },
+    "auc_ovr_macro": null,
+    "average_precision_par_classe": {
+      "COVID19": 0.6687417439387697,
+      "NORMAL": 0.4147087308671
+    }
+  },
+  "onnx": true,
+  "versions": {
+    "python": "3.11.9",
+    "tensorflow": "2.21.0",
+    "keras": "3.15.1"
+  },
+  "model_sha256": "9d0fdbe42ae685fd87d1d4c672623bac73b3fd507c7405be5a0a426dafcc4213"
+}
