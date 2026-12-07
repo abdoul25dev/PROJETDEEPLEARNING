@@ -1,0 +1,150 @@
+{
+  "modele": "lstm_amzn_20j",
+  "ticker": "AMZN",
+  "lookback": 60,
+  "horizon": 20,
+  "pas": "1 séance de bourse",
+  "variables": [
+    "ret_1",
+    "ret_5",
+    "ret_20",
+    "vol_20",
+    "vol_60",
+    "garch_vol",
+    "range_hl",
+    "ret_oc",
+    "volume_z20",
+    "rsi_14",
+    "macd_norm",
+    "macd_signal",
+    "bb_position",
+    "drawdown_252",
+    "nasdaq_ret_1",
+    "spx_ret_1",
+    "vix_log",
+    "tnx_delta_1"
+  ],
+  "echelle_cible": [
+    1.2440414387218355,
+    1.7871642395193779,
+    2.179373666302678,
+    2.4998337076961263,
+    2.7842425458063076,
+    3.0397354389147058,
+    3.27322774389995,
+    3.506376181192693,
+    3.7298015558420774,
+    3.9413922427939534,
+    4.143721280577303,
+    4.334356648301145,
+    4.518355586139056,
+    4.698891120477041,
+    4.870950696401398,
+    5.037280615261176,
+    5.202230316415746,
+    5.3684332230952085,
+    5.529986933937571,
+    5.687560737363945
+  ],
+  "mode_cible": "normalisee_vol",
+  "vol_reference": "vol_20",
+  "debut_sequence": "premier exemple après 252 séances d'historique, sans padding gauche",
+  "architecture": {
+    "classe": "LSTMMultiSorties",
+    "couches": [
+      "LSTM(18,64,batch_first)",
+      "Dropout(0.10)",
+      "Linear(64,64)",
+      "ReLU",
+      "Dropout(0.05)",
+      "Linear(64,20)"
+    ],
+    "perte": "HuberLoss(delta=1) sur cible normalisée par vol_20",
+    "optimiseur": "Adam(lr=1e-3) + clip_grad_norm_(1.0) + ReduceLROnPlateau"
+  },
+  "hyperparametres": {
+    "graine": 42,
+    "epoque_retenue": 5,
+    "lots": 64,
+    "patience": 10,
+    "reduction_lr_patience": 6,
+    "formation": "directe multi-sorties, sans boucle autoregressive"
+  },
+  "preprocessing": {
+    "scaler": {
+      "methode": "RobustScaler (mediane / IQR), ajuste sur l'entrainement",
+      "echelle": [
+        0.025314345380720443,
+        0.06091172114625232,
+        0.13514950941864293,
+        0.016456926127856833,
+        0.01200130633202887,
+        0.009677738792750575,
+        0.020895267675715194,
+        0.022797030974734234,
+        1.2905458859094496,
+        17.892135815002767,
+        0.03147294002662468,
+        0.029830210020622562,
+        1.043053131501597,
+        0.21180897173636468,
+        0.01313267714061439,
+        0.010193792153653014,
+        0.5341856303286643,
+        0.06699991226196289
+      ],
+      "centre": [
+        0.0005101234882296524,
+        0.005687963615076841,
+        0.02492301280152607,
+        0.022256070905623114,
+        0.023462159036187674,
+        0.024668791582437906,
+        0.026159072755874237,
+        0.0002915292426016289,
+        -0.1570420318593888,
+        54.10752766492217,
+        0.009126302365950457,
+        0.009061328008000594,
+        0.20592639867598084,
+        -0.10334051234058367,
+        0.0008433833050660589,
+        0.0005471958734788451,
+        2.8370295148436564,
+        -0.002000093460083008
+      ],
+      "ecart_max_avant_ecretage": 12.663901329040527,
+      "seuil_ecretage": 8.0
+    },
+    "cible": "rendements log t+1..t+20 / vol_20[t] / echelle_cible",
+    "garch": {
+      "omega": 1.7508851340536076e-06,
+      "alpha": 0.012770358542609368,
+      "beta": 0.9850223654047428,
+      "variance_inconditionnelle": 0.000793233420873292,
+      "moyenne_train": 0.0005905592087047018
+    },
+    "exogenes": [
+      "^IXIC",
+      "^GSPC",
+      "^VIX",
+      "^TNX"
+    ],
+    "alerte": "l'application doit calculer les 18 variables dans cet ordre, appliquer le scaler, puis multiplier la sortie par vol_20 du dernier jour et par echelle_cible"
+  },
+  "periodes": {
+    "entrainement": [
+      "2000-12-29",
+      "2018-12-31"
+    ],
+    "validation": [
+      "2019-01-02",
+      "2021-12-31"
+    ],
+    "test": [
+      "2022-01-03",
+      "2026-11-05"
+    ]
+  },
+  "framework": "pytorch"
+}

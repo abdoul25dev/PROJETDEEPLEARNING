@@ -1,0 +1,24 @@
+# ---------------------------------------------------------------------------
+# Dependances pour Streamlit Community Cloud (CPU uniquement).
+#
+# Pourquoi l'index PyTorch CPU en premier ?
+#   Sur PyPI, la roue Linux de torch embarque CUDA (plus de 2 Go de
+#   nvidia-*), l'installation dure plusieurs minutes et la RAM depasse
+#   la limite de 1 Go de Streamlit Cloud. La roue "+cpu" pese ~190 Mo,
+#   s'installe en ~1 minute et tient en memoire.
+#
+# Python conseille sur Streamlit Cloud : 3.12
+#   (reglage "Python version" dans Advanced settings, pas runtime.txt).
+# ---------------------------------------------------------------------------
+--index-url https://download.pytorch.org/whl/cpu
+--extra-index-url https://pypi.org/simple
+
+torch==2.6.0+cpu
+torchvision==0.21.0+cpu
+
+streamlit>=1.49,<2
+numpy>=2.0,<2.3
+pandas>=2.2,<3
+matplotlib>=3.8,<4
+opencv-python-headless>=4.10,<6
+pillow>=10

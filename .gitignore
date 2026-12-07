@@ -1,0 +1,59 @@
+# ===========================================================================
+#  Donnees volumineuses : jamais dans Git.
+#  Seul Data/external_test (10 Mo) est versionne, car l'application
+#  Streamlit s'en sert pour les exemples de cliches externes.
+# ===========================================================================
+Data/train/
+Data/test/
+
+# ===========================================================================
+#  Caches et environnements Python
+# ===========================================================================
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# ===========================================================================
+#  Poids pre-entraines RadImageNet (90 Mo)
+#  Utiles seulement pour re-entrainer le transfert, pas pour l'application.
+# ===========================================================================
+CNN RADIOGRAPHIES MEDICALES/Transfert Learning/poids_preentraines/
+
+# ===========================================================================
+#  Artefacts d'entrainement lourds que l'application Streamlit ne lit pas.
+#  Ils restent sur le disque local : Git les ignore, rien n'est supprime.
+#  L'application charge uniquement :
+#    - .../pytorch/poids.pt, metadata.json, ood_params.npz
+#    - .../pytorch/model_state_dict.pt, metadata.json, ood_params.npz
+#    - les figures .png, config.json, prediction_20_jours.csv, etc.
+# ===========================================================================
+
+# Vecteurs d'images deja prepares (287 Mo)
+CNN RADIOGRAPHIES MEDICALES/Baseline CNN/outputs/from_scratch/tensors/
+
+# Exports TensorFlow/Keras du transfert (564 Mo), non utilises par l'application
+CNN RADIOGRAPHIES MEDICALES/Transfert Learning/outputs/tensorflow/
+
+# Doublons d'exports PyTorch (ONNX, safetensors, TorchScript...)
+*.onnx
+*.onnx.data
+*.safetensors
+*_torchscript.pt
+checkpoint.pt
+best_model_state.pt
+caracteristiques.npz
+
+# Poids Keras (l'application Amazon lit seulement la version PyTorch)
+*.keras
+*.weights.h5
+best.keras
+
+# ===========================================================================
+#  Divers
+# ===========================================================================
+.streamlit/secrets.toml
+.DS_Store
+Thumbs.db

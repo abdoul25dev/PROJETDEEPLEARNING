@@ -1,0 +1,114 @@
+{
+  "amzn": {
+    "symbole": "AMZN",
+    "source": "https://query1.finance.yahoo.com/v8/finance/chart/AMZN",
+    "parametres": {
+      "period1": 946684800,
+      "period2": 1796515200,
+      "interval": "1d",
+      "events": "div,split"
+    },
+    "devise": "USD",
+    "place": "NasdaqGS",
+    "premiere_seance": "2000-01-03",
+    "derniere_seance": "2026-12-04",
+    "nombre_seances": 6772,
+    "dividendes": 0,
+    "splits": [
+      {
+        "date": 1654522200,
+        "numerator": 20.0,
+        "denominator": 1.0,
+        "splitRatio": "20:1"
+      }
+    ],
+    "recupere_le": "2026-12-05T17:49:19+00:00"
+  },
+  "contextes": {
+    "^IXIC": {
+      "symbole": "^IXIC",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/^IXIC",
+      "parametres": {
+        "period1": 946684800,
+        "period2": 1796515200,
+        "interval": "1d",
+        "events": "div,split"
+      },
+      "devise": "USD",
+      "place": "Nasdaq GIDS",
+      "premiere_seance": "2000-01-03",
+      "derniere_seance": "2026-12-04",
+      "nombre_seances": 6772,
+      "dividendes": 0,
+      "splits": [],
+      "recupere_le": "2026-12-05T17:49:21+00:00"
+    },
+    "^GSPC": {
+      "symbole": "^GSPC",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/^GSPC",
+      "parametres": {
+        "period1": 946684800,
+        "period2": 1796515200,
+        "interval": "1d",
+        "events": "div,split"
+      },
+      "devise": "USD",
+      "place": "SNP",
+      "premiere_seance": "2000-01-03",
+      "derniere_seance": "2026-12-04",
+      "nombre_seances": 6772,
+      "dividendes": 0,
+      "splits": [],
+      "recupere_le": "2026-12-05T17:49:24+00:00"
+    },
+    "^VIX": {
+      "symbole": "^VIX",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/^VIX",
+      "parametres": {
+        "period1": 946684800,
+        "period2": 1796515200,
+        "interval": "1d",
+        "events": "div,split"
+      },
+      "devise": "USD",
+      "place": "Cboe Indices",
+      "premiere_seance": "2000-01-03",
+      "derniere_seance": "2026-12-04",
+      "nombre_seances": 6775,
+      "dividendes": 0,
+      "splits": [],
+      "recupere_le": "2026-12-05T17:49:28+00:00"
+    },
+    "^TNX": {
+      "symbole": "^TNX",
+      "source": "https://query1.finance.yahoo.com/v8/finance/chart/^TNX",
+      "parametres": {
+        "period1": 946684800,
+        "period2": 1796515200,
+        "interval": "1d",
+        "events": "div,split"
+      },
+      "devise": "USD",
+      "place": "Cboe Indices",
+      "premiere_seance": "2000-01-03",
+      "derniere_seance": "2026-12-04",
+      "nombre_seances": 6766,
+      "dividendes": 0,
+      "splits": [],
+      "recupere_le": "2026-12-05T17:49:31+00:00"
+    }
+  },
+  "formats": {
+    "close": "cours affiché, déjà ajusté des splits par Yahoo",
+    "adjclose": "cours ajusté des splits et des dividendes"
+  },
+  "sha256": {
+    "amzn_ohlcv.csv": "87c2f6d2516ca618b35d5e950dd549ffbebd5f2d9c16f86d3edb4647a03fa2f6",
+    "contextes_ohlcv.csv": "eba2600c27e4572e2d843291cdc2da0aac39c4a5481fb40dc9cab1f45ce9eea7"
+  },
+  "versions": {
+    "python": "3.11.9",
+    "numpy": "2.3.5",
+    "pandas": "2.2.3"
+  }
+}
